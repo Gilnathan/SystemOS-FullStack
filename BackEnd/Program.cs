@@ -2,6 +2,7 @@ using BackEnd.DataBase;
 using BackEnd.Services;
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity; 
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,12 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<ApplicationDbContext>( option => option.UseSqlite ("Data Source = cliente.db") );
 
+
+// Configurando Identity
+builder.Services.AddAuthorization();
+
+builder.Services.AddIdentityApiEndpoints<IdentityUser>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // injeção de Depedencia do Controller
 
@@ -52,6 +59,7 @@ if (app.Environment.IsDevelopment())
 app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
+app.MapIdentityApi<IdentityUser>();
 
 app.MapControllers();
 

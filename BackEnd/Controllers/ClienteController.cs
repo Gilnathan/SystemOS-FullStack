@@ -7,6 +7,7 @@ namespace BackEnd.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Microsoft.AspNetCore.Authorization.Authorize]
     public class ClienteController : ControllerBase
     {
         private readonly IClienteService service;

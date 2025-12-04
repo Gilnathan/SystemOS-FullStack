@@ -1,11 +1,13 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using BackEnd.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 
 namespace BackEnd.DataBase;
 
-public class ApplicationDbContext:DbContext
+public class ApplicationDbContext:IdentityDbContext<IdentityUser>
 {
     public ApplicationDbContext ( DbContextOptions<ApplicationDbContext> options)
     :base(options){}
