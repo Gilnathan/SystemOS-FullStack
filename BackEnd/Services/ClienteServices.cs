@@ -16,9 +16,9 @@ public class ClienteServices : IClienteService
 
 
 
-    public bool DeletarCliente(int id)
+    public bool DeletarCliente(int id, string userId)
     {
-        var cliente = Context.Clientes.FirstOrDefault ( x => x.Id == id );
+        var cliente = Context.Clientes.FirstOrDefault ( x => x.Id == id && x.UserId == userId );
         
         if (cliente == null)
         {
@@ -31,9 +31,9 @@ public class ClienteServices : IClienteService
         return true;
     }
 
-    public bool EditarCliente(ClienteModel clienteEdit)
+    public bool EditarCliente(ClienteModel clienteEdit, string userId)
     {
-        var cliente = Context.Clientes.FirstOrDefault ( x => x.Id == clienteEdit.Id );
+        var cliente = Context.Clientes.FirstOrDefault ( x => x.Id == clienteEdit.Id && x.UserId == userId );
         
         if (cliente == null)
         {
@@ -59,8 +59,8 @@ public class ClienteServices : IClienteService
         return cliente;
     }
 
-    public List<ClienteModel> VerClientes()
+    public List<ClienteModel> VerClientes( string userId)
     {
-       return Context.Clientes.ToList();
+       return Context.Clientes.Where(x => x.UserId == userId).ToList();
     }
 }

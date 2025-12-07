@@ -19,25 +19,26 @@ public class OsService : IoSService
 
 
 
-    public bool DeletarOs(int id)
-    {
-        var os = Context.Os.FirstOrDefault( x => x.Id == id );
+    public bool DeletarOs(int id, string userId)
+{
+    
+    var os = Context.Os.FirstOrDefault( x => x.Id == id && x.UserId == userId); 
 
-        if ( os is null)
-        {
-            return false;
-        }
-        else
-        {
-            Context.Os.Remove(os);
-            Context.SaveChanges();
-            return true;
-        }
+    if ( os is null)
+    {
+        return false;
     }
-
-    public bool EditarOs(OsModels osEdit)
+    else
     {
-        var os = Context.Os.FirstOrDefault( x => x.Id == osEdit.Id );
+        Context.Os.Remove(os);
+        Context.SaveChanges();
+        return true;
+    }
+}
+
+    public bool EditarOs(OsModels osEdit , string userId)
+    {
+        var os = Context.Os.FirstOrDefault( x => x.Id == osEdit.Id && x.UserId == userId );
 
         if ( os is null)
         {
@@ -73,8 +74,8 @@ public class OsService : IoSService
         return os;
     }
 
-    public List<OsModels> VerOs()
+    public List<OsModels> VerOs(    string userId)
     {
-        return Context.Os.ToList();
+        return Context.Os.Where(x => x.UserId == userId).ToList();
     }
 }

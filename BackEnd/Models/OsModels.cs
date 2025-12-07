@@ -5,6 +5,7 @@ namespace BackEnd.Models;
 public class OsModels
 {
     public int Id { get; set; }
+    public string UserId { get; set; }="";
     public int ClienteId { get; set; }
     public string Marca {get; set;} = "";
     public string Modelo {get; set;} = "";
